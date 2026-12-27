@@ -6,13 +6,13 @@ DOTS=os.environ.get("DOTS_API_KEY","")
 RELAY=os.environ.get("RELAY_TOKEN","")
 def ask(p):
     if DOTS:
-        url,model,tok="https://dots.ai/v1/chat/completions","dots3-note-prev",DOTS
+        url,model,tok="https://note3-prev-api.askdiandian.com/v1/chat/completions","dots3-note-prev",DOTS
     elif SYBIL:
         url,model,tok="https://api.hub.sybil.com/v1/chat/completions","deepseek-ai/DeepSeek-V4.1-Flash-1214",SYBIL
     else:
         url,model,tok="https://xz0q352t-wordpress-site-free-deals-radar.apps-1.websson.cloud/wp-json/relay/v1/chat/completions","auto",RELAY
     body=json.dumps({"model":model,"messages":[{"role":"user","content":p}]}).encode()
-    req=urllib.request.Request(url,data=body,headers={"Content-Type":"application/json","Authorization":"Bearer "+tok})
+    req=urllib.request.Request(url,data=body,headers={"Content-Type":"application/json","Authorization":"Bearer "+tok,"api-key":tok})
     try:
         with urllib.request.urlopen(req,timeout=120) as r: return json.loads(r.read())["choices"][0]["message"]["content"]
     except Exception as e: return f"调用失败:{e}"
