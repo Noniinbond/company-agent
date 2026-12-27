@@ -6,10 +6,10 @@ def ask(p):
     if DOTS: url,model,tok="https://note3-prev-api.askdiandian.com/v1/chat/completions","dots3-note-prev",DOTS
     elif SYBIL: url,model,tok="https://api.hub.sybil.com/v1/chat/completions","deepseek-ai/DeepSeek-V4.1-Flash-1214",SYBIL
     else: url,model,tok="https://xz0q352t-wordpress-site-free-deals-radar.apps-1.websson.cloud/wp-json/relay/v1/chat/completions","auto",RELAY
-    body=json.dumps({"model":model,"messages":[{"role":"user","content":p}],"max_tokens":1800}).encode()
+    body=json.dumps({"model":model,"messages":[{"role":"user","content":p}],"max_tokens":4000,"chat_template_kwargs":{"enable_thinking":False}}).encode()
     req=urllib.request.Request(url,data=body,headers={"Content-Type":"application/json","Authorization":"Bearer "+tok,"api-key":tok})
     try:
-        with urllib.request.urlopen(req,timeout=120) as r: return json.loads(r.read())["choices"][0]["message"]["content"]
+        with urllib.request.urlopen(req,timeout=120) as r: m=json.loads(r.read())["choices"][0]["message"];return m.get("content") or m.get("reasoning_content") or str(m)
     except Exception as e: return f"调用失败:{e}"
 def fetch(url):
     req=urllib.request.Request(url,headers={"User-Agent":"company-research-worker/1.0"})
