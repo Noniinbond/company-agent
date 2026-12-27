@@ -5,7 +5,7 @@ SYBIL=os.environ.get("SYBIL_API_KEY","")
 RELAY=os.environ.get("RELAY_TOKEN","")
 def ask(p):
     if SYBIL:
-        url,model,tok="https://api.sybil.com/v1/chat/completions","deepseek-ai/DeepSeek-V4.1-Flash-1214",SYBIL
+        url,model,tok="https://api.hub.sybil.com/v1/chat/completions","deepseek-ai/DeepSeek-V4.1-Flash-1214",SYBIL
     else:
         url,model,tok="https://xz0q352t-wordpress-site-free-deals-radar.apps-1.websson.cloud/wp-json/relay/v1/chat/completions","auto",RELAY
     body=json.dumps({"model":model,"messages":[{"role":"user","content":p}]}).encode()
